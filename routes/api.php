@@ -38,3 +38,5 @@ Route::post('record', [RecordController::class, 'apiStore']);
 Route::get('record/{id}', [RecordController::class, 'apiShow'])->name('record.show');
 Route::put('record/{id}', [RecordController::class, 'apiUpdate'])->name('record.update');
 Route::delete('record/{id}', [RecordController::class, 'apiDestroy'])->name('record.destroy');
+
+//ver bien las rutas
