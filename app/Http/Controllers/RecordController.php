@@ -12,9 +12,9 @@ class RecordController extends Controller
      */
     public function apiIndex()
     {
-        $Record = Record::all();
+        $records = Record::with('figther')->get();
 
-        return response()->json($Record->load('figther'));
+        return response()->json($records);
     }
 
     /**
@@ -27,12 +27,12 @@ class RecordController extends Controller
         $validated = $request->validate([
             'ganadas' => 'required|string|max:255',
             'perdidas' => 'required|string|max:255',
-            'figther_id' => 'required|integer|exists:pets,id|unique:people,figther_id',
+            'figther_id' => 'required|integer|exists:figthers,id|unique:records,figther_id',
         ]);
 
-        $Record = Record::create($validated);
+        $record = Record::create($validated);
 
-        return response()->json($Record->load('figther'), 201);
+        return response()->json($record->load('figther'), 201);
     }
 
     public function apiStore(Request $request)
@@ -60,7 +60,7 @@ class RecordController extends Controller
         $validated = $request->validate([
             'ganadas' => 'required|string|max:255',
             'perdidas' => 'required|string|max:255',
-            'figther_id' => 'required|integer|exists:pets,id|unique:people,figther_id,' . $Record->id,
+            'figther_id' => 'required|integer|exists:figthers,id|unique:records,figther_id,' . $Record->id,
         ]);
 
         $Record->update($validated);
